@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "VIUMAVAGA News Collector",
+  "description": "Captura vagas do site VIUMAVAGA e envia para um servidor local.",
+  "version": "1.0.0",
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://viumavaga.tech/*",
+    "http://localhost:8787/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://viumavaga.tech/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
